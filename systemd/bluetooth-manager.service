@@ -1,0 +1,12 @@
+[Unit]
+Description=Pi Bluetooth Web Manager
+After=pipewire.service wireplumber.service
+[Service]
+Type=simple
+EnvironmentFile=%h/.config/pi-bluetooth-manager.env
+ExecStart=/usr/bin/java -jar %h/bluetooth-manager.jar
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+[Install]
+WantedBy=default.target
