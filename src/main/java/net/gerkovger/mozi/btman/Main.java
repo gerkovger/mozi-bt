@@ -1,4 +1,4 @@
-package pi;
+package net.gerkovger.mozi.btman;
 
 import com.sun.net.httpserver.*;
 

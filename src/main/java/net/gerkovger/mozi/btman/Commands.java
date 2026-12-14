@@ -1,4 +1,4 @@
-package pi;
+package net.gerkovger.mozi.btman;
 
 import java.io.*;
 import java.nio.charset.StandardCharsets;

@@ -1,4 +1,4 @@
-package pi;
+package net.gerkovger.mozi.btman;
 
 import java.util.*;
 import java.util.regex.*;

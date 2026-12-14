@@ -19,7 +19,7 @@
                 <configuration>
                     <archive>
                         <manifest>
-                            <mainClass>pi.Main</mainClass>
+                            <mainClass>net.gerkovger.mozi.btman.Main</mainClass>
                         </manifest>
                     </archive>
                 </configuration>
