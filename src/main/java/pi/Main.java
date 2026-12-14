@@ -65,7 +65,8 @@ public class Main {
 
     public static void main(String[] args) throws Exception {
         String password = System.getenv("PI_BT_PASSWORD");
-        if (password == null || password.length() < 12)
+        var authNeeded = password != null;
+        if (password != null && password.length() < 12)
             throw new IllegalArgumentException("Set PI_BT_PASSWORD (12+ characters)");
         String expected = "Basic " + Base64.getEncoder().encodeToString(("admin:" + password).getBytes(StandardCharsets.UTF_8));
         var server = HttpServer.create(new InetSocketAddress(System.getenv().getOrDefault("PI_BT_BIND", "0.0.0.0"), Integer.parseInt(System.getenv().getOrDefault("PI_BT_PORT", "8080"))), 32);
@@ -76,11 +77,13 @@ public class Main {
                 h.set("Cache-Control", "no-store");
                 h.set("X-Content-Type-Options", "nosniff");
                 h.set("Content-Security-Policy", "default-src 'self'; frame-ancestors 'none'; base-uri 'none'");
-                String auth = e.getRequestHeaders().getFirst("Authorization");
-                if (auth == null || !MessageDigest.isEqual(auth.getBytes(StandardCharsets.UTF_8), expected.getBytes(StandardCharsets.UTF_8))) {
-                    h.set("WWW-Authenticate", "Basic realm=\"Pi Audio\", charset=\"UTF-8\"");
-                    json(e, 401, "{\"error\":\"Authentication required\"}");
-                    return;
+                if (authNeeded) {
+                    String auth = e.getRequestHeaders().getFirst("Authorization");
+                    if (auth == null || !MessageDigest.isEqual(auth.getBytes(StandardCharsets.UTF_8), expected.getBytes(StandardCharsets.UTF_8))) {
+                        h.set("WWW-Authenticate", "Basic realm=\"Pi Audio\", charset=\"UTF-8\"");
+                        json(e, 401, "{\"error\":\"Authentication required\"}");
+                        return;
+                    }
                 }
                 String path = e.getRequestURI().getPath(), method = e.getRequestMethod();
                 try {
